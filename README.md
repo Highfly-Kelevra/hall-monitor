@@ -1,6 +1,7 @@
 # Hall Monitor
 
 [![Tests](https://github.com/Highfly-Kelevra/hall-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/Highfly-Kelevra/hall-monitor/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/Highfly-Kelevra/hall-monitor)](https://github.com/Highfly-Kelevra/hall-monitor/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Measures the sticks of a controller or a gaming handheld, and gives games a corrected version.
@@ -91,6 +92,9 @@ games**.
 
 ## Good to know
 
+- **Tested on:** an ROG Ally with Windows and Hall effect sticks. On Linux, it has only been tested
+  with simulated controllers so far, so please
+  [report](https://github.com/Highfly-Kelevra/hall-monitor/issues/new/choose) how it goes.
 - **More than one controller:** Hall Monitor corrects the one that you have calibrated. Others that
   you plug in stay as they are.
 - **Handhelds:** Many of them switch off their controller in desktop mode, and then the corrected one
