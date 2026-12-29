@@ -1,0 +1,25 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: controller
+    attributes:
+      label: Controller or handheld
+      description: Please mention it if the sticks are not the original ones.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnosis
+    attributes:
+      label: Diagnosis
+      description: Click on "Diagnosis" at the bottom of the page and paste the text. It lists your controllers and drivers, nothing else.
+      render: text
+    validations:
+      required: true

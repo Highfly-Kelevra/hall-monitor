@@ -1,0 +1,11 @@
+name: Idea
+description: Something is missing or could be easier.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation in which you need it.
+    validations:
+      required: true

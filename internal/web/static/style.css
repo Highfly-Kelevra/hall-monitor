@@ -1,0 +1,355 @@
+:root {
+	color-scheme: light dark;
+	--paper: light-dark(#f2f0eb, #17191b);
+	--panel: light-dark(#fffefb, #212427);
+	--ink: light-dark(#23262a, #ece9e2);
+	--soft: light-dark(#5d636b, #9ba1a8);
+	--line: light-dark(#d3cfc6, #3a3f45);
+	--original: light-dark(#6f7a88, #8b97a6);
+	--corrected: light-dark(#a25400, #ffb13d);
+	--on-corrected: light-dark(#ffffff, #201400);
+	--warning: light-dark(#b3261e, #ff9088);
+	font: 1rem/1.45 system-ui, sans-serif;
+	font-variant-numeric: tabular-nums;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	min-height: 100vh;
+	padding: 1rem clamp(1rem, 3vw, 2.5rem) 2rem;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	max-width: 76rem;
+	margin: 0 auto 1rem;
+}
+
+h1 {
+	font-size: 1.15rem;
+}
+
+h2 {
+	font-size: 1.05rem;
+}
+
+.note,
+small,
+#controller {
+	color: var(--soft);
+	font-size: 0.875rem;
+}
+
+main {
+	display: grid;
+	grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 22rem) minmax(14rem, 1fr);
+	align-items: start;
+	gap: 1.5rem clamp(1rem, 3vw, 2.5rem);
+	max-width: 76rem;
+	margin: 0 auto;
+}
+
+/* On narrow screens, the panel comes first and the sticks share a row. */
+@media (max-width: 58rem) {
+	main {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	#panel {
+		grid-column: 1 / -1;
+		order: -1;
+	}
+}
+
+/* The panel in the middle shows one of several views. */
+
+#panel {
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--panel);
+}
+
+#panel > div {
+	display: none;
+	gap: 0.9rem;
+}
+
+#panel[data-view="start"] > [data-show="start"],
+#panel[data-view="calibrate"] > [data-show="calibrate"],
+#panel[data-view="ready"] > [data-show="ready"] {
+	display: grid;
+}
+
+#task {
+	min-height: 4.4em; /* the buttons below must not jump */
+	font-size: 1.35rem;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+#hint {
+	min-height: 1.45em;
+	color: var(--warning);
+	font-weight: 600;
+}
+
+#problem {
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--warning);
+}
+
+a {
+	color: var(--corrected);
+}
+
+footer {
+	margin-top: 1.5rem;
+	text-align: center;
+	font-size: 0.875rem;
+}
+
+footer a {
+	color: var(--soft);
+}
+
+/* Controls are large enough for fingers. */
+
+button {
+	min-height: 3rem;
+	padding: 0 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.5rem;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+button:hover {
+	border-color: var(--soft);
+}
+
+button.main {
+	border-color: transparent;
+	background: var(--corrected);
+	color: var(--on-corrected);
+	font-weight: 600;
+}
+
+button.quiet {
+	border-color: transparent;
+	color: var(--soft);
+	font-size: 0.875rem;
+}
+
+:focus-visible {
+	outline: 2px solid var(--corrected);
+	outline-offset: 2px;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+}
+
+progress {
+	width: 100%;
+	height: 0.5rem;
+	accent-color: var(--corrected);
+}
+
+.switch {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 3rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.switch input {
+	flex: none;
+	appearance: none;
+	width: 3.25rem;
+	height: 1.9rem;
+	border-radius: 1rem;
+	background: var(--line);
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.switch input::before {
+	content: "";
+	display: block;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin: 0.2rem;
+	border-radius: 50%;
+	background: var(--panel);
+	transition: translate 0.15s;
+}
+
+.switch input:checked {
+	background: var(--corrected);
+}
+
+.switch input:checked::before {
+	translate: 1.35rem;
+}
+
+.slider {
+	display: grid;
+	grid-template-columns: 1fr auto;
+}
+
+.slider input,
+.slider small {
+	grid-column: 1 / -1;
+}
+
+.slider input {
+	height: 2rem;
+	accent-color: var(--corrected);
+}
+
+/* The sticks. */
+
+.stick {
+	display: grid;
+	gap: 0.6rem;
+	text-align: center;
+}
+
+.trigger {
+	display: grid;
+	gap: 0.25rem;
+	color: var(--soft);
+	font-size: 0.875rem;
+}
+
+.bar {
+	overflow: hidden;
+	height: 0.4rem;
+	border-radius: 0.2rem;
+	background: var(--line);
+}
+
+.bar div {
+	height: 100%;
+	background: var(--soft);
+	transform: scaleX(0);
+	transform-origin: left;
+}
+
+#right .bar div {
+	transform-origin: right;
+}
+
+svg {
+	width: 100%;
+	max-width: 26rem;
+	margin: 0 auto;
+}
+
+svg * {
+	fill: none;
+	stroke-width: 0.012;
+}
+
+.cross,
+.rim {
+	stroke: var(--line);
+}
+
+.rim {
+	fill: var(--panel);
+}
+
+.ring path {
+	stroke: var(--corrected);
+	stroke-width: 0.05;
+	opacity: 0.12;
+}
+
+.outline {
+	stroke-width: 0.018;
+	stroke-linejoin: round;
+}
+
+svg .original {
+	stroke: var(--original);
+}
+
+svg .corrected {
+	stroke: var(--corrected);
+}
+
+svg .dot.original {
+	fill: var(--original);
+}
+
+svg .dot.corrected {
+	fill: var(--corrected);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+th {
+	font-weight: 400;
+}
+
+tbody th {
+	color: var(--soft);
+	text-align: left;
+}
+
+td,
+thead th {
+	padding: 0.15rem 0 0.15rem 0.5rem;
+	text-align: right;
+}
+
+table .original {
+	color: var(--original);
+}
+
+table .corrected {
+	color: var(--corrected);
+	font-weight: 600;
+}
+
+/* Before the first calibration, there is nothing corrected to show. */
+body:not(.calibrated) .corrected {
+	display: none;
+}
+
+@media (max-width: 30rem) {
+	table {
+		font-size: 0.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}

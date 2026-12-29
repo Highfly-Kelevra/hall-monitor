@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Hall Monitor</title>
+	<link rel="icon" href="icon.svg">
+	<link rel="stylesheet" href="style.css">
+	<script type="module" src="app.js"></script>
+</head>
+<body>
+	<header>
+		<h1>Hall Monitor</h1>
+		<p id="controller"></p>
+	</header>
+
+	<main>
+		<section class="stick" id="left"></section>
+
+		<section id="panel" data-view="wait">
+			<div data-show="start">
+				<h2>How good are your sticks?</h2>
+				<p>Move both sticks in circles along their edge. The grey line is what games see. On a
+				flawless controller it touches the outer circle everywhere.</p>
+				<button class="main" data-send="calibrate">Calibrate</button>
+				<p class="note">Takes about a minute. If nothing moves on a handheld, switch it to gamepad
+				mode first.</p>
+			</div>
+
+			<div data-show="calibrate">
+				<p class="note" id="step"></p>
+				<h2 id="task" aria-live="polite"></h2>
+				<p id="hint" aria-live="assertive"></p>
+				<progress id="done" max="1" aria-label="Progress of this step"></progress>
+				<div class="row">
+					<button data-send="skip">Skip this step</button>
+					<button data-send="cancel">Cancel</button>
+				</div>
+			</div>
+
+			<div data-show="ready">
+				<label class="switch">
+					<span>Correct the sticks in games</span>
+					<input type="checkbox" role="switch" id="correct">
+				</label>
+				<p class="note" id="effect"></p>
+
+				<label class="slider">
+					<span>Deadzone</span><output></output>
+					<input type="range" id="deadzone" min="0" max="0.2" step="0.01">
+					<small>Ignores small movements around the center.</small>
+				</label>
+				<label class="slider">
+					<span>Full tilt at</span><output></output>
+					<input type="range" id="edge" min="0.8" max="1" step="0.01">
+					<small>How far you have to push the stick.</small>
+				</label>
+				<label class="slider">
+					<span>Wider diagonals</span><output></output>
+					<input type="range" id="diagonals" min="0" max="1" step="0.05">
+					<small>For games that walk instead of run on diagonals.</small>
+				</label>
+				<button data-send="calibrate">Calibrate again</button>
+			</div>
+
+			<p id="problem" role="alert" hidden>
+				<span></span>
+				<a target="_blank" rel="noreferrer">Get help here.</a>
+			</p>
+		</section>
+
+		<section class="stick" id="right"></section>
+	</main>
+
+	<footer><a href="diagnosis">Diagnosis</a></footer>
+
+	<template id="stick">
+		<h2></h2>
+		<div class="trigger"><span></span><div class="bar"><div></div></div></div>
+		<svg viewBox="-1.2 -1.2 2.4 2.4" role="img">
+			<g transform="scale(1 -1)">
+				<path class="cross" d="M-1 0H1M0-1V1"/>
+				<circle class="rim" r="1"/>
+				<g class="ring"></g>
+				<path class="outline original"/>
+				<path class="outline corrected"/>
+				<circle class="dot original" r="0.045"/>
+				<circle class="dot corrected" r="0.045"/>
+			</g>
+		</svg>
+		<table>
+			<thead><tr><td></td><th class="original">Original</th><th class="corrected">Corrected</th></tr></thead>
+			<tbody>
+				<tr><th>Tilt now</th><td class="original"></td><td class="corrected"></td></tr>
+				<tr><th>Weakest direction</th><td class="original"></td><td class="corrected"></td></tr>
+			</tbody>
+		</table>
+		<button class="quiet">Clear the lines</button>
+	</template>
+</body>
+</html>

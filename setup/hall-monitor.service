@@ -1,0 +1,11 @@
+# Runs Hall Monitor in the background of Linux as soon as somebody logs in.
+
+[Unit]
+Description=Hall Monitor
+
+[Service]
+ExecStart=%h/.local/bin/hall-monitor -background
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

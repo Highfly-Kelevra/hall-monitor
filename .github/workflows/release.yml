@@ -1,0 +1,41 @@
+name: Release
+
+# When a release is published on GitHub, this adds the finished programs to it.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false # there are no dependencies
+      - name: Build the programs
+        run: |
+          GOOS=windows go build -trimpath -ldflags "-s -w" .
+          CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" .
+      - name: Get the drivers for the setup
+        working-directory: setup
+        run: |
+          curl --fail --location --remote-name-all \
+            https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe \
+            https://github.com/nefarius/HidHide/releases/download/v1.5.230.0/HidHide_1.5.230_x64.exe
+          sha256sum --check drivers.sha256
+      - name: Pack everything
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes nsis
+          makensis -DVERSION="${GITHUB_REF_NAME#v}" setup/windows.nsi
+          tar --create --gzip --file hall-monitor-linux.tar.gz \
+            hall-monitor LICENSE --directory setup hall-monitor.service
+      - name: Add the programs to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" hall-monitor-setup.exe hall-monitor-linux.tar.gz
